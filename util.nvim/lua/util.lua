@@ -1,5 +1,14 @@
 local M = {}
 
+M.getBufferName = function(buffer_id)
+	local buffer_name = vim.api.nvim_buf_get_name(buffer_id)
+	local endIndex = string.find(buffer_name, "/[^/]*$")
+	if endIndex == nil then
+		return nil
+	end
+	return string.sub(buffer_name, endIndex + 1)
+end
+
 M.delete_from_table = function(t, entry)
 	local index_to_be_removed = -1
 	for i, v in pairs(t) do
@@ -16,8 +25,24 @@ M.delete_from_table = function(t, entry)
 	end
 end
 
+function string.removePrefix(s, prefix)
+	if s:sub(1, #prefix) == prefix then
+		return s:sub(#prefix + 1)
+	else
+		return s
+	end
+end
+
+function string.removeSuffix(s, suffix)
+	if s:sub(#s - #suffix + 1, #s) == suffix then
+		return s:sub(1, #s - #suffix)
+	else
+		return s
+	end
+end
+
 function string.startsWith(s, substring)
-	return s:gsub(s, 1, string.len(substring)) == substring
+	return string.gsub(s, 1, string.len(substring)) == substring
 end
 
 function string.ends(s, substring)
@@ -30,6 +55,15 @@ end
 
 function string.trim(s)
 	return (s:gsub("^%s*(.-)%s*$", "%1"))
+end
+
+function string.split(s, separator)
+	local iterator = string.gmatch(s, "([^" .. separator .. "]+)")
+	local results = {}
+	for value in iterator do
+		table.insert(results, value)
+	end
+	return results
 end
 
 function padTabs(amount)
@@ -82,6 +116,5 @@ M.table_to_string = function(t, level)
 
 	return result
 end
--- M.setup = function() end
 
 return M
