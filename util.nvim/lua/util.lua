@@ -25,6 +25,10 @@ M.delete_from_table = function(t, entry)
 	end
 end
 
+function string.count(s, pattern)
+	return select(2, string.gsub(s, pattern, ""))
+end
+
 function string.removePrefix(s, prefix)
 	if s:sub(1, #prefix) == prefix then
 		return s:sub(#prefix + 1)
@@ -42,7 +46,7 @@ function string.removeSuffix(s, suffix)
 end
 
 function string.startsWith(s, substring)
-	return string.gsub(s, 1, string.len(substring)) == substring
+	return string.sub(s, 1, string.len(substring)) == substring
 end
 
 function string.ends(s, substring)
